@@ -2,8 +2,31 @@
 import Base from '../layouts/Base.astro';
 import { mapas } from '../data/galeria.js';
 import { PAISES, formatarData } from '../data/estudos.js';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Galeria de mapas · Vektor · Geoanalytics',
+      url: 'https://vektorgis.com/galeria',
+      inLanguage: 'pt-PT',
+      description: 'Mapas temáticos e de relevo em folha A4 (PDF vetorial e PNG a 300 ppp) sobre Angola, Portugal e Suíça.',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://vektorgis.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Galeria', item: 'https://vektorgis.com/galeria' },
+      ],
+    },
+  ],
+};
 ---
-<Base titulo="Galeria de mapas · Vektor" descricao="Mapas em folha A4 para descarregar: PDF vetorial e PNG a 300 ppp, com legenda, escala, sistema de coordenadas e fontes.">
+<Base
+  titulo="Galeria de mapas A4 (PDF e PNG) · Vektor"
+  descricao="Mapas em folha A4 para descarregar: PDF vetorial e PNG a 300 ppp, com legenda, escala, sistema de coordenadas e fontes."
+  jsonLd={jsonLd}
+>
   <section class="abertura">
     <span class="label">Galeria</span>
     <h1>Mapas para descarregar</h1>
@@ -18,9 +41,10 @@ import { PAISES, formatarData } from '../data/estudos.js';
         <ul class="galeria">
           {lista.map((m) => (
             <li>
-              <a href={`/galeria/${m.ficheiro}.png`}><img src={`/galeria/${m.ficheiro}-miniatura.webp`} alt={`Folha A4: ${m.titulo}`} width="900" height="636" loading="lazy" /></a>
+              <a href={`/galeria/${m.ficheiro}.png`}><img src={`/galeria/${m.ficheiro}-miniatura.webp`} alt={m.alt} width="900" height="636" loading={pais === 'Angola' ? 'eager' : 'lazy'} decoding="async" /></a>
               <h3>{m.titulo}</h3>
-              <p class="meta">{m.fontes} · {formatarData(m.data)}</p>
+              <p class="meta">{m.epsg} · {formatarData(m.data)}</p>
+              <p class="small">{m.metodo} Fontes: {m.fontes}.</p>
               <p class="descargas">
                 <a class="btn" href={`/galeria/${m.ficheiro}.pdf`} download>PDF · {m.pdf}</a>
                 <a class="btn ghost" href={`/galeria/${m.ficheiro}.png`} download>PNG · {m.png}</a>

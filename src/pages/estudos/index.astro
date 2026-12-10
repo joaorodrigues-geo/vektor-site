@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import { estudos, PAISES, formatarData } from '../../data/estudos.js';
+const porPais = PAISES.map((p) => ({
+  pais: p,
+  lista: estudos.filter((e) => e.pais === p).sort((a, b) => b.data.localeCompare(a.data)),
+}));
+const ordenados = [...estudos].sort((a, b) => b.data.localeCompare(a.data));
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: 'Estudos de análise geoespacial · Vektor · Geoanalytics',
+      url: 'https://vektorgis.com/estudos',
+      inLanguage: 'pt-PT',
+      description: 'Estudos de deteção remota por satélite, cartografia, relevo e ciência de dados espacial sobre Angola, Portugal e Suíça.',
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: ordenados.map((e, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          url: `https://vektorgis.com/estudos/${e.slug}`,
+          name: e.titulo,
+        })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://vektorgis.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Estudos', item: 'https://vektorgis.com/estudos' },
+      ],
+    },
+  ],
+};
+---
+<Base
+  titulo="Estudos de análise geoespacial · Vektor"
+  descricao="Estudos de deteção remota por satélite, cartografia, relevo e ciência de dados espacial sobre Angola, Portugal e Suíça, com fonte, método e código."
+  jsonLd={jsonLd}
+>
+  <section class="abertura">
+    <span class="label">Caderno</span>
+    <h1>Estudos por país</h1>
+    <p class="lead">Análises com imagens de satélite, modelos de elevação e validação espacial. Cada entrada traz os dados, a projeção, o método e as limitações.</p>
+    <nav class="paises" aria-label="Países">
+      {porPais.map(({ pais, lista }) => (
+        <a href={`#pais-${pais.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}`}>{pais} <span>{lista.length}</span></a>
+      ))}
+    </nav>
+  </section>
+
+  {porPais.map(({ pais, lista }) => (
+    <section class="grupo-pais" id={`pais-${pais.toLowerCase().normalize('NFD').replace(/[^a-z]/g, '')}`} aria-label={pais}>
+      <h2 class="pais">{pais}</h2>
+      <ul class="cartoes">
+        {lista.map((e, i) => (
+          <li class="cartao">
+            <a href={`/estudos/${e.slug}`}>
+              <img src={`/estudos/${e.imagem}-1080.webp`} alt="" width="1080" height="1350" loading={pais === 'Angola' && i < 2 ? 'eager' : 'lazy'} decoding="async" />
+              <span class="label">{e.serie} · {e.lugar} · {formatarData(e.data)}</span>
+              <h3>{e.titulo}</h3>
+              <p>{e.resumo}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

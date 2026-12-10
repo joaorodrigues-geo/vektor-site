@@ -22,8 +22,26 @@ const PEDIDOS = [
     linhas: ['Lugar ou tema:', 'Porquê:', 'Dados que conhece (se houver):'],
   },
 ];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ContactPage',
+      name: 'Pedir um mapa · Vektor · Geoanalytics',
+      url: 'https://vektorgis.com/pedir',
+      inLanguage: 'pt-PT',
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: 'https://vektorgis.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Pedir um mapa', item: 'https://vektorgis.com/pedir' },
+      ],
+    },
+  ],
+};
 ---
-<Base titulo="Pedir um mapa · Vektor" descricao="Encomendar um mapa ou uma análise de satélite, propor uma colaboração ou sugerir um lugar para o caderno.">
+<Base titulo="Pedir um mapa · Vektor" descricao="Encomendar um mapa ou uma análise de satélite, propor uma colaboração ou sugerir um lugar para o caderno." jsonLd={jsonLd}>
   <section class="abertura">
     <span class="label">Pedir um mapa</span>
     <h1>Um mapa, uma análise ou uma ideia</h1>

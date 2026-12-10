@@ -5,13 +5,36 @@ import { mapas } from '../data/galeria.js';
 const destaque = estudos.find((e) => e.slug === 'calor-urbano-luanda');
 const porPais = PAISES.map((p) => ({ pais: p, lista: estudos.filter((e) => e.pais === p).sort((a, b) => b.data.localeCompare(a.data)) }));
 const SERIES = [
-  ['Estudos', 'Uma pergunta, dados de satélite e um modelo: análise completa, com limitações.', 'Luanda'],
+  ['Estudo', 'Uma pergunta, dados de satélite e um modelo: análise completa, com limitações.', 'Luanda, Foz do Chiloango'],
   ['Ponto cotado', 'O relevo de um lugar: classes de altitude, relevo sombreado e o ponto mais alto.', 'Angola, Portugal, Suíça'],
   ['Nota de rodapé', 'Um mapa, um número: curiosidades que se explicam numa imagem.', 'em breve'],
   ['Três caminhos', 'A mesma tarefa em QGIS, Python e SQL, com o mesmo resultado.', 'em breve'],
 ];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'Vektor · Geoanalytics',
+      alternateName: 'Vektor GIS',
+      url: 'https://vektorgis.com/',
+      logo: 'https://vektorgis.com/favicon.svg',
+      sameAs: [
+        'https://www.instagram.com/vektorgis',
+        'https://github.com/joaorodrigues-geo/vektor-estudos',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      name: 'Vektor · Geoanalytics',
+      url: 'https://vektorgis.com/',
+      inLanguage: 'pt-PT',
+      description: 'Caderno de análise geoespacial: mapas, imagens de satélite e ciência de dados espacial com fonte, método e código.',
+    },
+  ],
+};
 ---
-<Base titulo="Vektor · Geoanalytics — caderno de análise geoespacial" descricao="Mapas e estudos com fonte, método e código: satélite, relevo e ciência de dados espacial sobre Angola, Portugal e Suíça." imagem={destaque.imagem}>
+<Base titulo="Vektor · Geoanalytics — caderno de análise geoespacial (SIG e satélite)" descricao="Mapas e estudos com fonte, método e código: deteção remota por satélite, relevo e ciência de dados espacial sobre Angola, Portugal e Suíça." imagem={destaque.imagem} altImagem={destaque.alt} jsonLd={jsonLd}>
   <section class="abertura">
     <span class="label">Caderno de análise geoespacial</span>
     <h1>O território, em dados.</h1>
@@ -30,7 +53,7 @@ const SERIES = [
 
   <section class="destaque" aria-labelledby="t-destaque">
     <a class="destaque-img" href={`/estudos/${destaque.slug}`} tabindex="-1" aria-hidden="true">
-      <img src={`/estudos/${destaque.imagem}-1080.webp`} alt="" width="1080" height="1350" />
+      <img src={`/estudos/${destaque.imagem}-1080.webp`} alt="" width="1080" height="1350" fetchpriority="high" decoding="async" />
     </a>
     <div class="destaque-txt">
       <span class="label">Em destaque · {destaque.serie} · {destaque.lugar}</span>
@@ -56,9 +79,9 @@ const SERIES = [
           {lista.map((e) => (
             <li class="cartao">
               <a href={`/estudos/${e.slug}`}>
-                <img src={`/estudos/${e.imagem}-1080.webp`} alt="" width="1080" height="1350" loading="lazy" />
+                <img src={`/estudos/${e.imagem}-1080.webp`} alt="" width="1080" height="1350" loading="lazy" decoding="async" />
                 <span class="label">{e.serie} · {e.lugar}</span>
-                <h3>{e.titulo}</h3>
+                <h4>{e.titulo}</h4>
                 <p>{e.resumo}</p>
               </a>
             </li>
@@ -94,7 +117,7 @@ const SERIES = [
       <li><b>Mapa com ficha</b><span>QGIS, com projeção adequada, legenda, escala e fontes em cada figura.</span></li>
       <li><b>Limitações à vista</b><span>O que os dados não dizem fica escrito; as correções levam data.</span></li>
     </ol>
-    <p class="meta fontes">Fontes usadas até agora: Landsat 9 (USGS) · ESA WorldCover · AWS Terrain Tiles (SRTM, EU-DEM/Copernicus, GMTED2010) · Natural Earth</p>
+    <p class="meta fontes">Fontes usadas até agora: Landsat 9 (USGS) · Copernicus Sentinel-1 e Sentinel-2 (ESA) · Copernicus DEM · ALOS-2 PALSAR-2 (JAXA) · ESA WorldCover · Global Mangrove Watch · AWS Terrain Tiles (SRTM, EU-DEM/Copernicus, GMTED2010) · Natural Earth</p>
   </section>
 
   <section class="faixa escura" aria-labelledby="t-pedir">

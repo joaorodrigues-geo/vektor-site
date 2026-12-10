@@ -1,12 +1,23 @@
 ---
 import '../styles/base.css';
 import { siInstagram, siGithub } from 'simple-icons';
-const { titulo, descricao, imagem, largo = false, semIndice = false } = Astro.props;
+const {
+  titulo,
+  descricao,
+  imagem = 'calor-luanda-mapa',
+  altImagem = 'Mapa de análise geoespacial da Vektor · Geoanalytics',
+  tipo = 'website',
+  dataPublicacao = null,
+  alternativas = null,
+  jsonLd = null,
+  largo = false,
+  semIndice = false,
+} = Astro.props;
 // O site é servido sem ".html" (Cloudflare redireciona /x.html para /x).
 // O endereço canónico tem de ser o mesmo que está no sitemap.
 const caminho = Astro.url.pathname.replace(/(index)?\.html$/, '').replace(/(.)\/$/, '$1');
 const url = new URL(caminho, Astro.site);
-const og = imagem ? new URL(`/estudos/${imagem}.jpg`, Astro.site) : null;
+const og = !semIndice && imagem ? new URL(`/estudos/${imagem}.jpg`, Astro.site) : null;
 ---
 <!doctype html>
 <html lang="pt-PT">
@@ -16,19 +27,37 @@ const og = imagem ? new URL(`/estudos/${imagem}.jpg`, Astro.site) : null;
   <title>{titulo}</title>
   <meta name="description" content={descricao} />
   <meta name="theme-color" content="#0B2A3C" />
-  {semIndice ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+  {semIndice ? (
+    <meta name="robots" content="noindex" />
+  ) : (
+    <>
+      <link rel="canonical" href={url} />
+      {alternativas && alternativas.map((alt) => (
+        <link rel="alternate" hreflang={alt.lang} href={new URL(alt.href, Astro.site)} />
+      ))}
+    </>
+  )}
+  <link rel="alternate" type="application/rss+xml" title="Vektor · Geoanalytics" href={new URL('/rss.xml', Astro.site)} />
   <meta property="og:site_name" content="Vektor · Geoanalytics" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={tipo} />
   <meta property="og:title" content={titulo} />
   <meta property="og:description" content={descricao} />
   <meta property="og:url" content={url} />
   <meta property="og:locale" content="pt_PT" />
+  {dataPublicacao && <meta property="article:published_time" content={dataPublicacao} />}
   {og && <meta property="og:image" content={og} />}
+  {og && <meta property="og:image:alt" content={altImagem} />}
   {og && <meta name="twitter:card" content="summary_large_image" />}
+  {!semIndice && <meta name="twitter:title" content={titulo} />}
+  {!semIndice && <meta name="twitter:description" content={descricao} />}
+  {og && <meta name="twitter:image" content={og} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 </head>
 <body>
+  <a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
   <header class="topo">
     <div class="wrap topo-in">
       <a class="brand" href="/" aria-label="Vektor Geoanalytics, página inicial">
@@ -36,22 +65,22 @@ const og = imagem ? new URL(`/estudos/${imagem}.jpg`, Astro.site) : null;
         <span><b>vektor</b><i>GEOANALYTICS</i></span>
       </a>
       <nav aria-label="Principal" class="menu">
-        <a href="/#estudos">Estudos</a>
+        <a href="/estudos">Estudos</a>
         <a href="/galeria">Galeria</a>
         <a href="/#sobre">Sobre</a>
         <a class="menu-cta" href="/pedir">Pedir um mapa</a>
       </nav>
     </div>
   </header>
-  <main class:list={['wrap', { largo }]}>
+  <main id="conteudo" class:list={['wrap', { largo }]}>
     <slot />
   </main>
   <footer class="rodape">
     <div class="wrap rodape-in">
-      <p>© Vektor · Geoanalytics · <a href="/pedir">Pedir um mapa</a> · <a href="/galeria">Galeria</a> · <a href="/privacidade">Privacidade</a> · sem cookies nem analítica</p>
+      <p>© Vektor · Geoanalytics · <a href="/estudos">Estudos</a> · <a href="/galeria">Galeria</a> · <a href="/#sobre">Sobre</a> · <a href="/pedir">Pedir um mapa</a> · <a href="/privacidade">Privacidade</a> · <a href="/rss.xml">RSS</a> · sem cookies nem analítica</p>
       <p class="sociais">
-        <a href="https://www.instagram.com/vektorgis" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={siInstagram.path} /></svg>Instagram</a>
-        <a href="https://github.com/joaorodrigues-geo" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>GitHub</a>
+        <a href="https://www.instagram.com/vektorgis" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={siInstagram.path} /></svg>Instagram</a>
+        <a href="https://github.com/joaorodrigues-geo" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={siGithub.path} /></svg>GitHub</a>
       </p>
     </div>
   </footer>

@@ -8,7 +8,9 @@
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 var(--sans)}
 a{color:var(--geo);text-underline-offset:3px}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.saltar{position:absolute;left:-9999px;top:8px;z-index:10;background:var(--ink);color:#fff;padding:10px 14px;border-radius:4px;text-decoration:none;font-weight:600}
+.saltar:focus{left:16px}
 main{padding-top:40px;padding-bottom:64px}
 .wrap{max-width:1040px;margin:0 auto;padding-left:16px;padding-right:16px}
 .topo{border-bottom:1px solid var(--line);background:#fff}
@@ -31,7 +33,8 @@ h3{font:600 19px/1.25 var(--display);margin:8px 0 6px;letter-spacing:-.01em}
 .cartoes{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:28px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
 .cartao a{display:block;color:var(--ink);text-decoration:none}
 .cartao img{margin-bottom:12px;transition:transform .2s}
-.cartao a:hover h3{text-decoration:underline;text-decoration-color:var(--accent)}
+.cartao h3,.cartao h4{font:600 19px/1.25 var(--display);margin:8px 0 6px;letter-spacing:-.01em}
+.cartao a:hover h3,.cartao a:hover h4{text-decoration:underline;text-decoration-color:var(--accent)}
 .cartao p{color:var(--muted);font-size:15px}
 .cartoes.pequenos{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:16px}.cartoes.pequenos h3{font-size:16px}
 .estudo{max-width:680px}
@@ -97,7 +100,7 @@ p{margin:0 0 12px}
 .paises a span{font:500 12px var(--mono);color:var(--muted);margin-left:4px}
 .paises a:hover{border-color:var(--accent)}
 .grupo-pais{margin-top:28px}
-h3.pais{font:600 22px/1.2 var(--display);margin:0;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h2.pais,h3.pais{font:600 22px/1.2 var(--display);margin:0;padding-bottom:6px;border-bottom:1px solid var(--line)}
 .series{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .series li{border:1px solid var(--line);border-radius:6px;padding:16px;background:#fff}
 .series h3{margin-top:0}

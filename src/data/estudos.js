@@ -14,6 +14,8 @@ export const estudos = [
     pais: 'Angola',
     data: '2026-10-31',
     titulo: 'Mangal ou floresta? O algoritmo ainda hesita',
+    tituloSeo: 'Mangal ou floresta na foz do Chiloango · Vektor',
+    semEncomenda: true,
     resumo: 'Um Random Forest classifica a foz do rio Chiloango com 74 a 82 % de acerto. O mangal confunde-se com a floresta de água doce: de cima, quase não se distinguem.',
     imagem: 'rf-chiloango-mapa',
     alt: 'Mapa de classificação Random Forest da foz do rio Chiloango, em Cabinda, com nove classes. O vale do rio, a sudeste da foz, aparece em magenta (mangal) e verde-escuro (floresta de água doce); à volta, floresta de terra firme em verde-claro, savana em amarelo e zona húmida herbácea em azul-claro; o oceano a azul. Acerto de 81 % nos 79 pontos de validação, resultado provisório.',
@@ -33,7 +35,7 @@ export const estudos = [
     ],
     limites: 'Resultados provisórios. A validação tem só 7 a 11 pontos de mangal: um ponto muda o acerto dessa classe em 9 a 14 pontos percentuais. A classe «edificado» tem muitos falsos positivos (40 % de acerto do utilizador). Os mapas globais de mangal dão 1 858 a 2 344 ha nesta zona e uma ficha regional cerca de 130 ha, por isso a área de mangal fica para depois. Próximos passos: 100 novos pontos de referência (60 de mangal), altitude da faixa entre marés, distância ao mar e áreas com intervalo de confiança.',
     ficha: {
-      dados: 'Sentinel-2 L2A, medianas de cacimbo (18/07/25, 15/08/25, 21/07/26, 22/08/26) e chuvas (12/02/24, 26/02/25, 07/05/25); Sentinel-1 IW GRD de 26/08/2025 (contém dados Copernicus Sentinel modificados, 2024–2026). ALOS-2 PALSAR-2, mosaico anual 2021 (© JAXA). Rede de drenagem e distância à água modeladas a partir do Copernicus DEM: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Altura da copa no SNAP (só estatísticas, sem mapa): Copernicus DEM − FABDEM (Hawker et al. 2022, CC BY-NC-SA 4.0). Global Mangrove Watch (Bunting et al. 2022, CC BY 4.0); ESA WorldCover 2021 (© ESA WorldCover project, CC BY 4.0). Natural Earth.',
+      dados: 'Sentinel-2 L2A, medianas de cacimbo (18/07/25, 15/08/25, 21/07/26, 22/08/26) e chuvas (12/02/24, 26/02/25, 07/05/25); Sentinel-1 IW GRD de 26/08/2025 (contém dados Copernicus Sentinel modificados, 2024–2026). ALOS-2 PALSAR-2, mosaico anual 2021 (© JAXA). Rede de drenagem e distância à água modeladas a partir do Copernicus DEM: produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved. Altura da copa no SNAP (só estatísticas, sem mapa): Copernicus DEM − FABDEM (Hawker et al. 2022, CC BY-NC-SA 4.0). Global Mangrove Watch (Bunting et al. 2022, CC BY 4.0); ESA WorldCover 2021 v200 (CC BY 4.0; © ESA WorldCover project 2021 / contém dados Copernicus Sentinel modificados (2021) processados pelo consórcio ESA WorldCover). Natural Earth 10m (domínio público).',
       projecao: 'RSAO13 / UTM 33S (EPSG:9157)',
       resolucao: '10 m',
       metodo: 'Composições medianas do Sentinel-2 por estação, índices NDVI, MNDWI, NDMI e MVI (Baloloy et al. 2020); 268 pontos de referência fotointerpretados, divididos em blocos espaciais de 2 km; Random Forest no SNAP (parâmetros por defeito) e em Python (scikit-learn, 500 árvores, max_features sqrt); matriz de confusão e kappa nos pontos de validação; 30 repetições com sementes diferentes. Mapa em Python.',
@@ -64,6 +66,7 @@ export const estudos = [
       ['Células analisadas', '10 194'],
     ],
     limites: 'É a temperatura da superfície, não do ar, e só às 10h30; à noite o padrão pode ser outro. O WorldCover é de 2021, por isso mudanças recentes não aparecem. A classe «árvores» ocupa cerca de 21 km², parte junto à água. Correlação não é causalidade: o modelo descreve, não prova.',
+    codigo: 'https://github.com/joaorodrigues-geo/vektor-estudos/tree/main/calor-luanda',
     ficha: {
       dados: 'Landsat 9 Collection 2 Level-2 (USGS, domínio público), cenas LC09_L2SP_182066_20250518 e LC09_L2SP_182066_20240803, via Microsoft Planetary Computer. ESA WorldCover 2021 v200 (CC BY 4.0; © ESA WorldCover project 2021 / contém dados Copernicus Sentinel modificados (2021) processados pelo consórcio ESA WorldCover). Natural Earth 10m.',
       projecao: 'WGS 84 / UTM 33S (EPSG:32733)',
@@ -92,7 +95,8 @@ export const estudos = [
       ['Ponto mais alto (referência)', 'Morro do Moco, 2620 m'],
     ],
     limites: 'Com píxeis de cerca de 600 m, os cumes ficam suavizados: no Morro do Moco o modelo dá 2581 m, contra os 2620 m de referência. As percentagens são de área, calculadas numa projeção de área igual.',
-    ficha: { ...FICHA_COMUM, projecao: 'Albers de área igual, centrada em Angola (paralelos 6° S e 16° S, meridiano 18° E)', resolucao: '~600 m (tiles de nível 8), reamostrado a 600 m' },
+    codigo: 'https://github.com/joaorodrigues-geo/vektor-estudos/tree/main/ponto-cotado',
+    ficha: { ...FICHA_COMUM, projecao: 'Albers de área igual, centrada em Angola (paralelos 6° S e 16° S, meridiano 18° E)', resolucao: 'cerca de 600 m (tiles de nível 8), reamostrado a 600 m' },
   },
   {
     slug: 'ponto-cotado-portugal',
@@ -115,7 +119,8 @@ export const estudos = [
       ['Ponto mais alto do continente', 'Torre, 1993 m'],
     ],
     limites: 'Só o continente: Açores e Madeira ficam de fora. Com píxeis de cerca de 230 m, o modelo dá 1989 m na Torre (referência: 1993 m).',
-    ficha: { ...FICHA_COMUM, projecao: 'PT-TM06/ETRS89 (EPSG:3763)', resolucao: '~230 m (tiles de nível 9), reamostrado a 250 m' },
+    codigo: 'https://github.com/joaorodrigues-geo/vektor-estudos/tree/main/ponto-cotado',
+    ficha: { ...FICHA_COMUM, projecao: 'PT-TM06/ETRS89 (EPSG:3763)', resolucao: 'cerca de 230 m (tiles de nível 9), reamostrado a 250 m' },
   },
   {
     slug: 'ponto-cotado-suica',
@@ -138,7 +143,8 @@ export const estudos = [
       ['Ponto mais alto (referência)', 'Dufourspitze, 4634 m'],
     ],
     limites: 'As percentagens incluem a superfície dos lagos. Com píxeis de cerca de 100 m, o modelo dá 4500 m na Dufourspitze (referência: 4634 m): os cumes estreitos perdem altura.',
-    ficha: { ...FICHA_COMUM, projecao: 'CH1903+/LV95 (EPSG:2056)', resolucao: '~106 m (tiles de nível 10), reamostrado a 100 m' },
+    codigo: 'https://github.com/joaorodrigues-geo/vektor-estudos/tree/main/ponto-cotado',
+    ficha: { ...FICHA_COMUM, projecao: 'CH1903+/LV95 (EPSG:2056)', resolucao: 'cerca de 106 m (tiles de nível 10), reamostrado a 100 m' },
   },
 ];
 
